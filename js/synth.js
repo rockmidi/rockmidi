@@ -12,6 +12,10 @@ export class Synth {
 
   ensure() {
     if (!this.ctx) {
+      // iOS 17+: play even when the ring/silent switch is on.
+      if (navigator.audioSession) {
+        try { navigator.audioSession.type = 'playback'; } catch { /* unsupported */ }
+      }
       const AC = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AC();
       this.master = this.ctx.createGain();

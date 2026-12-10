@@ -7,11 +7,24 @@ const $ = (id) => document.getElementById(id);
 
 const synth = new Synth();
 
+// Mobile browsers only allow audio after a tap: unlock on the first touch/click.
+const unlock = () => {
+  synth.ensure();
+  window.removeEventListener('touchend', unlock);
+  window.removeEventListener('click', unlock);
+};
+window.addEventListener('touchend', unlock);
+window.addEventListener('click', unlock);
+
+const touch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+document.body.classList.toggle('touch', touch);
+const narrow = window.matchMedia('(max-width: 700px)');
+
 // ---------- Virtual keyboard ----------
 const keyboard = new Keyboard($('keyboard'), {
   low: 36,
   high: 96,
-  onNoteOn: (n, v) => playLive(n, v, '滑鼠'),
+  onNoteOn: (n, v) => playLive(n, v, touch ? '觸控' : '滑鼠'),
   onNoteOff: (n) => stopLive(n, '滑鼠'),
 });
 
@@ -41,11 +54,16 @@ function keyMap() {
 }
 
 function setOctave(o) {
-  octave = Math.max(2, Math.min(6, o));
-  $('oct-label').textContent = `Z = C${octave}`;
-  keyboard.setLabels(keyMap());
+  octave = Math.max(1, Math.min(6, o));
+  $('oct-label').textContent = touch || narrow.matches ? `C${octave}` : `Z = C${octave}`;
+  // Narrow screens show two octaves starting at the chosen octave; wide screens show C2–C7.
+  const base = (octave + 1) * 12;
+  if (narrow.matches) keyboard.setRange(base, base + 24);
+  else keyboard.setRange(36, 96);
+  keyboard.setLabels(touch ? {} : keyMap());
 }
 setOctave(octave);
+narrow.addEventListener('change', () => setOctave(octave));
 
 const isTyping = (e) => ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName) && e.target.type !== 'range';
 
