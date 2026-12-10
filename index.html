@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RockMIDI — 網頁 MIDI 工具</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Rock<span>MIDI</span></h1>
+    <p class="sub">在瀏覽器裡彈奏、監看、播放 MIDI</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="h-play">
+      <div class="panel-head">
+        <h2 id="h-play">彈奏</h2>
+        <div class="controls">
+          <label>波形
+            <select id="wave">
+              <option value="triangle">三角波</option>
+              <option value="sine">正弦波</option>
+              <option value="square">方波</option>
+              <option value="sawtooth">鋸齒波</option>
+            </select>
+          </label>
+          <label>音量 <input type="range" id="volume" min="0" max="1" step="0.01" value="0.5"></label>
+          <span class="octave">八度
+            <button id="oct-down" type="button" aria-label="降低八度">−</button>
+            <span id="oct-label">Z = C4</span>
+            <button id="oct-up" type="button" aria-label="升高八度">+</button>
+          </span>
+          <button id="panic" type="button" class="ghost" title="停止所有聲音">全部靜音</button>
+        </div>
+      </div>
+      <div class="keyboard-wrap">
+        <div id="keyboard" class="keyboard" aria-label="虛擬鍵盤"></div>
+      </div>
+      <p class="hint">用滑鼠點琴鍵，或用電腦鍵盤：下排 <kbd>Z</kbd>–<kbd>,</kbd>、上排 <kbd>Q</kbd>–<kbd>I</kbd>，<kbd>←</kbd> <kbd>→</kbd> 換八度。
+        最後彈的音：<strong id="last-note">—</strong></p>
+    </section>
+
+    <div class="grid">
+      <section class="panel" aria-labelledby="h-midi">
+        <div class="panel-head">
+          <h2 id="h-midi">MIDI 裝置</h2>
+          <span id="midi-status" class="status">未連線</span>
+        </div>
+        <div class="controls">
+          <button id="midi-connect" type="button">連線 MIDI 裝置</button>
+          <label>輸入 <select id="midi-input" disabled><option>—</option></select></label>
+        </div>
+        <div class="monitor-head">
+          <h3>訊號監看</h3>
+          <label class="check"><input type="checkbox" id="monitor-pause"> 暫停</label>
+          <button id="log-clear" type="button" class="ghost">清除</button>
+        </div>
+        <ol id="log" class="log" aria-live="polite"></ol>
+      </section>
+
+      <section class="panel" aria-labelledby="h-file">
+        <div class="panel-head">
+          <h2 id="h-file">MIDI 檔案播放</h2>
+          <button id="demo" type="button" class="ghost">載入示範曲</button>
+        </div>
+        <label id="drop" class="drop">
+          <input type="file" id="file" accept=".mid,.midi,audio/midi,audio/x-midi">
+          <span>把 .mid 檔拖到這裡，或<u>點此選擇檔案</u></span>
+        </label>
+        <p id="file-error" class="error" role="alert"></p>
+        <dl id="song-info" class="info"></dl>
+        <div class="transport">
+          <button id="play" type="button">▶ 播放</button>
+          <button id="stop" type="button" class="ghost">■ 停止</button>
+          <input type="range" id="seek" min="0" max="1000" value="0" aria-label="播放位置">
+          <span id="time" class="time">0:00 / 0:00</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>RockMIDI・所有處理都在你的瀏覽器裡完成，不會上傳任何檔案。</footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

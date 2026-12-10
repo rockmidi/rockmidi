@@ -1,0 +1,150 @@
+:root {
+  --bg: #121418;
+  --panel: #1b1e24;
+  --line: #2c3038;
+  --text: #e8e9ec;
+  --muted: #9aa0ab;
+  --accent: #ff6b3d;
+  --accent-2: #ffb03d;
+  --ok: #4cc38a;
+  --err: #ff5c6c;
+  --radius: 10px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+}
+
+header, main, footer { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 28px; padding-bottom: 12px; }
+h1 { margin: 0; font-size: 28px; letter-spacing: 0.5px; }
+h1 span { color: var(--accent); }
+.sub { margin: 4px 0 0; color: var(--muted); }
+h2 { margin: 0; font-size: 17px; }
+h3 { margin: 0; font-size: 14px; color: var(--muted); font-weight: 600; }
+footer { color: var(--muted); font-size: 13px; padding-top: 16px; padding-bottom: 32px; }
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 16px;
+}
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid .panel { margin-top: 16px; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+
+.controls { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+
+button, select {
+  font: inherit;
+  color: var(--text);
+  background: #2a2e36;
+  border: 1px solid #3a3f49;
+  border-radius: 7px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled, select:disabled { opacity: 0.45; cursor: default; }
+button.ghost { background: transparent; }
+#play, #midi-connect { background: var(--accent); border-color: var(--accent); color: #1a0d07; font-weight: 600; }
+#play:disabled { background: #2a2e36; border-color: #3a3f49; color: var(--text); }
+input[type=range] { accent-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+.octave { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.octave button { padding: 2px 10px; }
+#oct-label { min-width: 62px; text-align: center; color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* Keyboard */
+.keyboard-wrap { overflow-x: auto; }
+.keyboard {
+  position: relative;
+  height: 170px;
+  min-width: 760px;
+  user-select: none;
+  touch-action: none;
+}
+.key { position: absolute; top: 0; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-size: 11px; }
+.key.white {
+  height: 100%;
+  background: linear-gradient(#f4f4f4, #dcdcdc);
+  border: 1px solid #555;
+  border-radius: 0 0 5px 5px;
+  color: #666;
+  z-index: 1;
+  padding-bottom: 4px;
+}
+.key.black {
+  height: 62%;
+  background: linear-gradient(#333, #111);
+  border: 1px solid #000;
+  border-radius: 0 0 4px 4px;
+  z-index: 2;
+  color: #aaa;
+  padding-bottom: 3px;
+}
+.key.white.active { background: linear-gradient(var(--accent-2), var(--accent)); color: #3a1a0a; }
+.key.black.active { background: linear-gradient(var(--accent), #b43c16); }
+.key .kbd { font-weight: 700; opacity: 0.75; }
+.key.white .kbd { color: #333; }
+.hint { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+.hint strong { color: var(--text); font-weight: 600; }
+kbd { font: 12px ui-monospace, monospace; background: #2a2e36; border: 1px solid #3a3f49; border-radius: 4px; padding: 0 5px; color: var(--text); }
+
+/* MIDI monitor */
+.status { font-size: 13px; color: var(--muted); }
+.status.ok { color: var(--ok); }
+.status.err { color: var(--err); }
+.monitor-head { display: flex; align-items: center; gap: 12px; margin: 16px 0 6px; }
+.monitor-head h3 { flex: 1; }
+.check { font-size: 13px; }
+.log {
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px;
+  height: 240px;
+  overflow-y: auto;
+  background: #0d0f12;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre;
+}
+.log:empty::before { content: "連線後，按下 MIDI 鍵盤就會在這裡看到訊號"; color: var(--muted); font-family: system-ui, sans-serif; white-space: normal; }
+.log time { color: #5d6470; }
+.log .on { color: var(--accent-2); }
+.log .off { color: var(--muted); }
+.log .cc { color: #7fb7ff; }
+.log .sys { color: var(--ok); }
+
+/* File player */
+.drop {
+  display: flex;
+  justify-content: center;
+  padding: 26px 12px;
+  border: 2px dashed #3a3f49;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: center;
+}
+.drop:hover, .drop.over { border-color: var(--accent); color: var(--text); }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop:focus-within { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.error { color: var(--err); min-height: 1em; margin: 8px 0 0; font-size: 13px; }
+.info { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 8px 0 14px; font-size: 14px; }
+.info dt { color: var(--muted); }
+.info dd { margin: 0; overflow-wrap: anywhere; }
+.transport { display: flex; align-items: center; gap: 10px; }
+.transport input[type=range] { flex: 1; min-width: 0; }
+.time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; white-space: nowrap; }

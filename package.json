@@ -1,0 +1,12 @@
+{
+  "name": "rockmidi",
+  "version": "0.1.0",
+  "description": "網頁 MIDI 工具：虛擬鍵盤、MIDI 裝置監看、MIDI 檔案播放",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve -l 8080 .",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
